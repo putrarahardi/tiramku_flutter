@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
@@ -189,19 +188,7 @@ class _HomeScreenState extends State<HomeScreen>
     }
   }
 
-  String _formatImageUrl(String? url) {
-    if (url == null) return '';
-    String formatted = url;
-    try {
-      if (Platform.isAndroid) {
-        formatted = formatted.replaceAll('127.0.0.1:8000', '10.0.2.2:8000');
-        formatted = formatted.replaceAll('localhost:8000', '10.0.2.2:8000');
-      }
-    } catch (e) {
-      // safe fallback
-    }
-    return formatted;
-  }
+
 
   Future<void> _fetchProducts() async {
     debugPrint('TiramkuDebug: _fetchProducts started');
@@ -288,9 +275,7 @@ class _HomeScreenState extends State<HomeScreen>
                         borderRadius: BorderRadius.circular(24),
                         child: prod['image'] != null
                             ? Image.network(
-                                _formatImageUrl(
-                                  'http://10.0.2.2:8000/storage/${prod['image']}',
-                                ),
+                                ApiService.formatImageUrl(prod['image']),
                                 fit: BoxFit.cover,
                                 errorBuilder: (context, error, stackTrace) =>
                                     Container(
@@ -670,9 +655,7 @@ class _HomeScreenState extends State<HomeScreen>
                     ),
                     child: prod['image'] != null
                         ? Image.network(
-                            _formatImageUrl(
-                              'http://10.0.2.2:8000/storage/${prod['image']}',
-                            ),
+                            ApiService.formatImageUrl(prod['image']),
                             fit: BoxFit.cover,
                             errorBuilder: (context, error, stackTrace) =>
                                 Container(
@@ -1182,7 +1165,7 @@ class _HomeScreenState extends State<HomeScreen>
                     });
                   },
                   itemBuilder: (context, index) {
-                    final bannerUrl = _formatImageUrl(_banners[index]['image']);
+                    final bannerUrl = ApiService.formatImageUrl(_banners[index]['image']);
                     return Image.network(
                       bannerUrl,
                       fit: BoxFit.cover,
@@ -1223,7 +1206,7 @@ class _HomeScreenState extends State<HomeScreen>
                   radius: 24,
                   backgroundColor: Colors.white24,
                   backgroundImage: user?['photo'] != null
-                      ? NetworkImage(_formatImageUrl(user?['photo']))
+                      ? NetworkImage(ApiService.formatImageUrl(user?['photo']))
                       : null,
                   child: user?['photo'] == null
                       ? Text(

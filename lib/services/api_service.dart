@@ -2,9 +2,41 @@ import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ApiService {
+  static const String domain = 'putrarahardi.my.id';
+
+  static String get apiBaseUrl {
+    return 'https://$domain/api/';
+  }
+
+  static String get mediaBaseUrl {
+    return 'https://$domain/';
+  }
+
+  static String formatImageUrl(String? path) {
+    if (path == null || path.trim().isEmpty) return '';
+    String formatted = path.trim();
+
+    if (formatted.startsWith('http://') || formatted.startsWith('https://')) {
+      formatted = formatted.replaceAll('127.0.0.1:8000', domain);
+      formatted = formatted.replaceAll('localhost:8000', domain);
+      formatted = formatted.replaceAll('10.0.2.2:8000', domain);
+
+      if (formatted.contains(domain) && formatted.startsWith('http://')) {
+        formatted = formatted.replaceFirst('http://', 'https://');
+      }
+      return formatted;
+    }
+
+    final cleanPath = formatted.startsWith('/') ? formatted.substring(1) : formatted;
+    if (cleanPath.startsWith('storage/')) {
+      return '$mediaBaseUrl$cleanPath';
+    }
+    return '${mediaBaseUrl}storage/$cleanPath';
+  }
+
   final Dio _dio = Dio(
     BaseOptions(
-      baseUrl: 'http://10.0.2.2:8000/api/',
+      baseUrl: apiBaseUrl,
       headers: {
         'Accept': 'application/json',
         'Content-Type': 'application/json',

@@ -27,17 +27,23 @@ class ArticleDetailScreen extends StatelessWidget {
                 errorBuilder: (_, __, ___) => Container(
                   height: 250,
                   color: Colors.grey.shade200,
-                  child: const Icon(Icons.image_not_supported, size: 50, color: Colors.grey),
+                  child: const Icon(
+                    Icons.image_not_supported,
+                    size: 50,
+                    color: Colors.grey,
+                  ),
                 ),
               )
             else
               Container(
                 height: 150,
-                decoration: const BoxDecoration(
-                  color: Color(0xFF1B4332),
-                ),
+                decoration: const BoxDecoration(color: Color(0xFF1B4332)),
                 child: const Center(
-                  child: Icon(Icons.menu_book_rounded, color: Colors.white70, size: 60),
+                  child: Icon(
+                    Icons.menu_book_rounded,
+                    color: Colors.white70,
+                    size: 60,
+                  ),
                 ),
               ),
             Padding(

@@ -34,7 +34,9 @@ class _LoginScreenState extends State<LoginScreen> {
         SnackBar(
           content: const Text('Harap isi email dan password Anda.'),
           behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
           backgroundColor: const Color(0xFFE04F6A),
         ),
       );
@@ -42,22 +44,28 @@ class _LoginScreenState extends State<LoginScreen> {
     }
 
     setState(() => _isLoading = true);
-    final success = await Provider.of<AuthProvider>(context, listen: false)
-        .login(email, password);
-    
+    final success = await Provider.of<AuthProvider>(
+      context,
+      listen: false,
+    ).login(email, password);
+
     setState(() => _isLoading = false);
 
     if (success) {
-      Navigator.of(context).pushReplacement(
-        MaterialPageRoute(builder: (_) => MainScreen()),
-      );
+      Navigator.of(
+        context,
+      ).pushReplacement(MaterialPageRoute(builder: (_) => MainScreen()));
     } else {
       ScaffoldMessenger.of(context).hideCurrentSnackBar();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('Login Gagal. Cek kembali email dan password Anda.'),
+          content: const Text(
+            'Login Gagal. Cek kembali email dan password Anda.',
+          ),
           behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
           backgroundColor: const Color(0xFFE04F6A),
         ),
       );
@@ -158,7 +166,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ],
             ),
-            
+
             // Login Form
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
@@ -176,20 +184,20 @@ class _LoginScreenState extends State<LoginScreen> {
                   const SizedBox(height: 6),
                   Text(
                     'Silakan masuk untuk melanjutkan aktivitas Anda.',
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.grey.shade600,
-                    ),
+                    style: TextStyle(fontSize: 14, color: Colors.grey.shade600),
                   ),
                   const SizedBox(height: 32),
-                  
+
                   // Email Field
                   TextField(
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
                     decoration: InputDecoration(
                       labelText: 'Email',
-                      labelStyle: const TextStyle(color: Colors.grey, fontSize: 14),
+                      labelStyle: const TextStyle(
+                        color: Colors.grey,
+                        fontSize: 14,
+                      ),
                       floatingLabelStyle: const TextStyle(
                         color: Color(0xFF2ECC8E),
                         fontWeight: FontWeight.bold,
@@ -203,24 +211,33 @@ class _LoginScreenState extends State<LoginScreen> {
                       fillColor: Colors.white,
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
-                        borderSide: BorderSide(color: Colors.grey.shade200, width: 1.5),
+                        borderSide: BorderSide(
+                          color: Colors.grey.shade200,
+                          width: 1.5,
+                        ),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
-                        borderSide: const BorderSide(color: Color(0xFF2ECC8E), width: 2),
+                        borderSide: const BorderSide(
+                          color: Color(0xFF2ECC8E),
+                          width: 2,
+                        ),
                       ),
                       contentPadding: const EdgeInsets.symmetric(vertical: 18),
                     ),
                   ),
                   const SizedBox(height: 18),
-                  
+
                   // Password Field
                   TextField(
                     controller: _passwordController,
                     obscureText: _isObscure,
                     decoration: InputDecoration(
                       labelText: 'Password',
-                      labelStyle: const TextStyle(color: Colors.grey, fontSize: 14),
+                      labelStyle: const TextStyle(
+                        color: Colors.grey,
+                        fontSize: 14,
+                      ),
                       floatingLabelStyle: const TextStyle(
                         color: Color(0xFF2ECC8E),
                         fontWeight: FontWeight.bold,
@@ -232,7 +249,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       suffixIcon: IconButton(
                         icon: Icon(
-                          _isObscure ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                          _isObscure
+                              ? Icons.visibility_off_outlined
+                              : Icons.visibility_outlined,
                           color: Colors.grey,
                           size: 20,
                         ),
@@ -246,17 +265,23 @@ class _LoginScreenState extends State<LoginScreen> {
                       fillColor: Colors.white,
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
-                        borderSide: BorderSide(color: Colors.grey.shade200, width: 1.5),
+                        borderSide: BorderSide(
+                          color: Colors.grey.shade200,
+                          width: 1.5,
+                        ),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
-                        borderSide: const BorderSide(color: Color(0xFF2ECC8E), width: 2),
+                        borderSide: const BorderSide(
+                          color: Color(0xFF2ECC8E),
+                          width: 2,
+                        ),
                       ),
                       contentPadding: const EdgeInsets.symmetric(vertical: 18),
                     ),
                   ),
                   const SizedBox(height: 36),
-                  
+
                   // Submit Button
                   Container(
                     width: double.infinity,
@@ -302,14 +327,17 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                   const SizedBox(height: 32),
-                  
+
                   // Navigation to Register
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
                         'Belum punya akun? ',
-                        style: TextStyle(color: Colors.grey.shade600, fontSize: 14),
+                        style: TextStyle(
+                          color: Colors.grey.shade600,
+                          fontSize: 14,
+                        ),
                       ),
                       GestureDetector(
                         onTap: () {

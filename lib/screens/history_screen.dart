@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'main_screen.dart';
 import '../services/api_service.dart';
@@ -46,37 +45,34 @@ class _HistoryScreenState extends State<HistoryScreen> {
         SnackBar(
           content: const Text('Gagal memuat riwayat transaksi'),
           behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
           backgroundColor: Colors.redAccent,
         ),
       );
     }
   }
 
-  String _formatImageUrl(String? url) {
-    if (url == null || url.trim().isEmpty) return '';
-    String formatted = url.trim();
-    if (!formatted.startsWith('http://') && !formatted.startsWith('https://')) {
-      formatted = 'http://10.0.2.2:8000/storage/$formatted';
-    }
-    try {
-      if (Platform.isAndroid) {
-        formatted = formatted.replaceAll('127.0.0.1:8000', '10.0.2.2:8000');
-        formatted = formatted.replaceAll('localhost:8000', '10.0.2.2:8000');
-      }
-    } catch (e) {
-      // safe fallback
-    }
-    return formatted;
-  }
+
 
   String _formatDate(String? dateStr) {
     if (dateStr == null) return '';
     try {
       final dt = DateTime.parse(dateStr).toLocal();
       final months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun',
-        'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'Mei',
+        'Jun',
+        'Jul',
+        'Agt',
+        'Sep',
+        'Okt',
+        'Nov',
+        'Des',
       ];
       return '${dt.day} ${months[dt.month - 1]} ${dt.year}, ${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}';
     } catch (e) {
@@ -156,7 +152,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     ),
                   ),
                   const SizedBox(height: 18),
-                  
+
                   // Invoice Header Block
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -175,7 +171,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
                               ),
                             ),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 5,
+                              ),
                               decoration: BoxDecoration(
                                 color: statusConfig['bgColor'] as Color,
                                 borderRadius: BorderRadius.circular(20),
@@ -205,13 +204,17 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         const SizedBox(height: 4),
                         Text(
                           _formatDate(trx['created_at']),
-                          style: TextStyle(color: Colors.grey.shade500, fontSize: 12, fontWeight: FontWeight.w500),
+                          style: TextStyle(
+                            color: Colors.grey.shade500,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                       ],
                     ),
                   ),
                   const SizedBox(height: 16),
-                  
+
                   // Dashed separator decoration
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -228,18 +231,21 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       ),
                     ),
                   ),
-                  
+
                   // Items scrollable breakdown
                   Expanded(
                     child: ListView.builder(
                       controller: controller,
-                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 24,
+                        vertical: 16,
+                      ),
                       itemCount: details.length,
                       itemBuilder: (context, idx) {
                         final item = details[idx];
                         final prod = item['product'] ?? {};
-                        final imageUrl = _formatImageUrl(prod['image']);
-                        
+                        final imageUrl = ApiService.formatImageUrl(prod['image']);
+
                         return Padding(
                           padding: const EdgeInsets.only(bottom: 16),
                           child: Row(
@@ -252,7 +258,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                         width: 50,
                                         height: 50,
                                         fit: BoxFit.cover,
-                                        errorBuilder: (_, __, ___) => _buildItemPlaceholder(),
+                                        errorBuilder: (_, __, ___) =>
+                                            _buildItemPlaceholder(),
                                       )
                                     : _buildItemPlaceholder(),
                               ),
@@ -295,7 +302,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       },
                     ),
                   ),
-                  
+
                   // Dotted bottom line
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -312,7 +319,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       ),
                     ),
                   ),
-                  
+
                   // Total price panel & payment actions
                   Padding(
                     padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
@@ -349,7 +356,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                               borderRadius: BorderRadius.circular(16),
                               boxShadow: [
                                 BoxShadow(
-                                  color: const Color(0xFF1B4332).withOpacity(0.2),
+                                  color: const Color(
+                                    0xFF1B4332,
+                                  ).withOpacity(0.2),
                                   blurRadius: 10,
                                   offset: const Offset(0, 5),
                                 ),
@@ -367,9 +376,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                 Navigator.pop(context);
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
-                                    content: const Text('Silakan hubungi admin atau transfer untuk menyelesaikan pembayaran'),
+                                    content: const Text(
+                                      'Silakan hubungi admin atau transfer untuk menyelesaikan pembayaran',
+                                    ),
                                     behavior: SnackBarBehavior.floating,
-                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(16),
+                                    ),
                                     backgroundColor: const Color(0xFF1B4332),
                                   ),
                                 );
@@ -413,7 +426,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
       final status = t['status']?.toString().toLowerCase() ?? '';
       if (_selectedStatusFilter == 'Semua') return true;
       if (_selectedStatusFilter == 'Belum Bayar') return status == 'pending';
-      if (_selectedStatusFilter == 'Verifikasi') return status == 'waiting_verification';
+      if (_selectedStatusFilter == 'Verifikasi')
+        return status == 'waiting_verification';
       if (_selectedStatusFilter == 'Selesai') return status == 'completed';
       if (_selectedStatusFilter == 'Dibatalkan') return status == 'cancelled';
       return true;
@@ -446,9 +460,12 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         color: Colors.transparent,
                         child: InkWell(
                           onTap: () {
-                            final mainScreenState = context.findAncestorStateOfType<MainScreenState>();
+                            final mainScreenState = context
+                                .findAncestorStateOfType<MainScreenState>();
                             if (mainScreenState != null) {
-                              mainScreenState.switchTab(0); // Kembali ke Beranda (Index 0)
+                              mainScreenState.switchTab(
+                                0,
+                              ); // Kembali ke Beranda (Index 0)
                             } else if (Navigator.of(context).canPop()) {
                               Navigator.of(context).pop();
                             }
@@ -469,7 +486,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         ),
                       ),
                     ),
-                    
+
                     // Judul di Tengah
                     Column(
                       mainAxisSize: MainAxisSize.min,
@@ -512,7 +529,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
               itemBuilder: (context, idx) {
                 final f = _filters[idx];
                 final isSelected = _selectedStatusFilter == f;
-                
+
                 // Color customization for pastel badges based on filter text
                 Color activeColor = const Color(0xFF1B4332);
                 Color activeBg = const Color(0xFFE5F9F2);
@@ -549,12 +566,16 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     selectedColor: activeBg,
                     backgroundColor: Colors.white,
                     side: BorderSide(
-                      color: isSelected ? activeColor.withOpacity(0.3) : Colors.grey.shade200,
+                      color: isSelected
+                          ? activeColor.withOpacity(0.3)
+                          : Colors.grey.shade200,
                       width: 1.2,
                     ),
                     elevation: 0,
                     pressElevation: 0,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
                 );
               },
@@ -572,192 +593,224 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     ),
                   )
                 : filteredTrx.isEmpty
-                    ? Center(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.all(24),
-                              decoration: BoxDecoration(
-                                color: Colors.grey.shade100,
-                                shape: BoxShape.circle,
-                              ),
-                              child: Icon(Icons.receipt_long_rounded, size: 64, color: Colors.grey.shade300),
-                            ),
-                            const SizedBox(height: 16),
-                            Text(
-                              'Tidak ada pesanan ditemukan',
-                              style: TextStyle(
-                                fontSize: 15,
-                                color: Colors.grey.shade500,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              'Coba ubah filter transaksi Anda',
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: Colors.grey.shade400,
-                              ),
+                ? Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(24),
+                          decoration: BoxDecoration(
+                            color: Colors.grey.shade100,
+                            shape: BoxShape.circle,
+                          ),
+                          child: Icon(
+                            Icons.receipt_long_rounded,
+                            size: 64,
+                            color: Colors.grey.shade300,
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        Text(
+                          'Tidak ada pesanan ditemukan',
+                          style: TextStyle(
+                            fontSize: 15,
+                            color: Colors.grey.shade500,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Coba ubah filter transaksi Anda',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Colors.grey.shade400,
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                : ListView.builder(
+                    physics: const BouncingScrollPhysics(),
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+                    itemCount: filteredTrx.length,
+                    itemBuilder: (context, index) {
+                      final trx = filteredTrx[index];
+                      final details = trx['details'] as List<dynamic>? ?? [];
+                      final hasItems = details.isNotEmpty;
+                      final firstItem = hasItems ? details[0] : null;
+                      final prod = firstItem != null
+                          ? firstItem['product']
+                          : null;
+                      final productName = prod != null
+                          ? prod['name']
+                          : 'Pesanan #${trx['id']}';
+                      final productImg = prod != null ? prod['image'] : null;
+                      final productImgUrl = ApiService.formatImageUrl(productImg);
+
+                      final totalQty = details.fold<int>(
+                        0,
+                        (sum, item) => sum + (item['quantity'] as int),
+                      );
+                      final statusConfig = _getStatusConfig(
+                        trx['status'] ?? 'pending',
+                      );
+
+                      return Container(
+                        margin: const EdgeInsets.only(bottom: 12),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(
+                            color: Colors.grey.shade100,
+                            width: 1.5,
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.02),
+                              blurRadius: 10,
+                              offset: const Offset(0, 4),
                             ),
                           ],
                         ),
-                      )
-                    : ListView.builder(
-                        physics: const BouncingScrollPhysics(),
-                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-                        itemCount: filteredTrx.length,
-                        itemBuilder: (context, index) {
-                          final trx = filteredTrx[index];
-                          final details = trx['details'] as List<dynamic>? ?? [];
-                          final hasItems = details.isNotEmpty;
-                          final firstItem = hasItems ? details[0] : null;
-                          final prod = firstItem != null ? firstItem['product'] : null;
-                          final productName = prod != null ? prod['name'] : 'Pesanan #${trx['id']}';
-                          final productImg = prod != null ? prod['image'] : null;
-                          final productImgUrl = _formatImageUrl(productImg);
-                          
-                          final totalQty = details.fold<int>(0, (sum, item) => sum + (item['quantity'] as int));
-                          final statusConfig = _getStatusConfig(trx['status'] ?? 'pending');
-
-                          return Container(
-                            margin: const EdgeInsets.only(bottom: 12),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: Colors.grey.shade100, width: 1.5),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withOpacity(0.02),
-                                  blurRadius: 10,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ],
-                            ),
-                            child: InkWell(
-                              onTap: () => _showTransactionDetails(context, trx),
-                              borderRadius: BorderRadius.circular(20),
-                              child: Padding(
-                                padding: const EdgeInsets.all(16),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
+                        child: InkWell(
+                          onTap: () => _showTransactionDetails(context, trx),
+                          borderRadius: BorderRadius.circular(20),
+                          child: Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                // Header: Calendar Date and Status Badge
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
-                                    // Header: Calendar Date and Status Badge
                                     Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
-                                        Row(
-                                          children: [
-                                            Icon(Icons.calendar_today_rounded, size: 13, color: Colors.grey.shade400),
-                                            const SizedBox(width: 6),
-                                            Text(
-                                              _formatDate(trx['created_at']),
-                                              style: TextStyle(
-                                                fontSize: 11,
-                                                color: Colors.grey.shade500,
-                                                fontWeight: FontWeight.w600,
-                                              ),
-                                            ),
-                                          ],
+                                        Icon(
+                                          Icons.calendar_today_rounded,
+                                          size: 13,
+                                          color: Colors.grey.shade400,
                                         ),
-                                        Container(
-                                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                          decoration: BoxDecoration(
-                                            color: statusConfig['bgColor'] as Color,
-                                            borderRadius: BorderRadius.circular(8),
-                                          ),
-                                          child: Text(
-                                            statusConfig['label'] as String,
-                                            style: TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 10,
-                                              color: statusConfig['textColor'] as Color,
-                                            ),
+                                        const SizedBox(width: 6),
+                                        Text(
+                                          _formatDate(trx['created_at']),
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            color: Colors.grey.shade500,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
                                       ],
                                     ),
-                                    
-                                    const SizedBox(height: 12),
-                                    const Divider(height: 1, color: Color(0xFFF1F3F5)),
-                                    const SizedBox(height: 12),
-                                    
-                                    // Row: Image thumbnail, name, total belanja
-                                    Row(
-                                      children: [
-                                        ClipRRect(
-                                          borderRadius: BorderRadius.circular(12),
-                                          child: productImgUrl.isNotEmpty
-                                              ? Image.network(
-                                                  productImgUrl,
-                                                  width: 48,
-                                                  height: 48,
-                                                  fit: BoxFit.cover,
-                                                  errorBuilder: (_, __, ___) => _buildThumbPlaceholder(),
-                                                )
-                                              : _buildThumbPlaceholder(),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 4,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: statusConfig['bgColor'] as Color,
+                                        borderRadius: BorderRadius.circular(8),
+                                      ),
+                                      child: Text(
+                                        statusConfig['label'] as String,
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 10,
+                                          color:
+                                              statusConfig['textColor']
+                                                  as Color,
                                         ),
-                                        const SizedBox(width: 14),
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                productName,
-                                                style: const TextStyle(
-                                                  fontWeight: FontWeight.bold,
-                                                  fontSize: 14,
-                                                  color: Color(0xFF1B4332),
-                                                ),
-                                                maxLines: 1,
-                                                overflow: TextOverflow.ellipsis,
-                                              ),
-                                              const SizedBox(height: 4),
-                                              Text(
-                                                details.length > 1
-                                                    ? '$totalQty produk (${details.length} item)'
-                                                    : '$totalQty produk',
-                                                style: TextStyle(
-                                                  color: Colors.grey.shade500,
-                                                  fontSize: 12,
-                                                  fontWeight: FontWeight.w500,
-                                                ),
-                                              ),
-                                            ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+
+                                const SizedBox(height: 12),
+                                const Divider(
+                                  height: 1,
+                                  color: Color(0xFFF1F3F5),
+                                ),
+                                const SizedBox(height: 12),
+
+                                // Row: Image thumbnail, name, total belanja
+                                Row(
+                                  children: [
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.circular(12),
+                                      child: productImgUrl.isNotEmpty
+                                          ? Image.network(
+                                              productImgUrl,
+                                              width: 48,
+                                              height: 48,
+                                              fit: BoxFit.cover,
+                                              errorBuilder: (_, __, ___) =>
+                                                  _buildThumbPlaceholder(),
+                                            )
+                                          : _buildThumbPlaceholder(),
+                                    ),
+                                    const SizedBox(width: 14),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            productName,
+                                            style: const TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 14,
+                                              color: Color(0xFF1B4332),
+                                            ),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                          const SizedBox(height: 4),
+                                          Text(
+                                            details.length > 1
+                                                ? '$totalQty produk (${details.length} item)'
+                                                : '$totalQty produk',
+                                            style: TextStyle(
+                                              color: Colors.grey.shade500,
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.end,
+                                      children: [
+                                        Text(
+                                          'Total Belanja',
+                                          style: TextStyle(
+                                            fontSize: 10,
+                                            color: Colors.grey.shade400,
+                                            fontWeight: FontWeight.w600,
                                           ),
                                         ),
-                                        Column(
-                                          crossAxisAlignment: CrossAxisAlignment.end,
-                                          children: [
-                                            Text(
-                                              'Total Belanja',
-                                              style: TextStyle(
-                                                fontSize: 10,
-                                                color: Colors.grey.shade400,
-                                                fontWeight: FontWeight.w600,
-                                              ),
-                                            ),
-                                            const SizedBox(height: 3),
-                                            Text(
-                                              'Rp ${formatNumber(trx['total_price'])}',
-                                              style: const TextStyle(
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 14,
-                                                color: Color(0xFF1B4332),
-                                              ),
-                                            ),
-                                          ],
+                                        const SizedBox(height: 3),
+                                        Text(
+                                          'Rp ${formatNumber(trx['total_price'])}',
+                                          style: const TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 14,
+                                            color: Color(0xFF1B4332),
+                                          ),
                                         ),
                                       ],
                                     ),
                                   ],
                                 ),
-                              ),
+                              ],
                             ),
-                          );
-                        },
-                      ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
           ),
         ],
       ),

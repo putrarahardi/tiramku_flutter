@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../services/api_service.dart';
@@ -16,7 +15,7 @@ class CatalogScreen extends StatefulWidget {
 class _CatalogScreenState extends State<CatalogScreen> {
   final ApiService _apiService = ApiService();
   final TextEditingController _searchController = TextEditingController();
-  
+
   List<dynamic> _products = [];
   bool _isLoading = true;
   String _activeFilter = 'Semua';
@@ -47,26 +46,14 @@ class _CatalogScreenState extends State<CatalogScreen> {
     }
   }
 
-  String _formatImageUrl(String? url) {
-    if (url == null) return '';
-    String formatted = url;
-    try {
-      if (Platform.isAndroid) {
-        formatted = formatted.replaceAll('127.0.0.1:8000', '10.0.2.2:8000');
-        formatted = formatted.replaceAll('localhost:8000', '10.0.2.2:8000');
-      }
-    } catch (e) {
-      // Safe fallback
-    }
-    return formatted;
-  }
 
   List<dynamic> get _filteredProducts {
     final query = _searchController.text.toLowerCase().trim();
     return _products.where((prod) {
       // Search text filter
-      final matchesSearch = prod['name']?.toString().toLowerCase().contains(query) ?? true;
-      
+      final matchesSearch =
+          prod['name']?.toString().toLowerCase().contains(query) ?? true;
+
       // Stock status filter
       final stock = prod['stock'] ?? 0;
       bool matchesStatus = true;
@@ -75,7 +62,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
       } else if (_activeFilter == 'Habis') {
         matchesStatus = stock <= 0;
       }
-      
+
       return matchesSearch && matchesStatus;
     }).toList();
   }
@@ -119,12 +106,15 @@ class _CatalogScreenState extends State<CatalogScreen> {
                         ),
                       ),
                     ),
-                    
+
                     // Product Image
                     Container(
                       height: 220,
                       width: double.infinity,
-                      margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                      margin: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 8,
+                      ),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(24),
                         boxShadow: [
@@ -139,25 +129,39 @@ class _CatalogScreenState extends State<CatalogScreen> {
                         borderRadius: BorderRadius.circular(24),
                         child: prod['image'] != null
                             ? Image.network(
-                                _formatImageUrl('http://10.0.2.2:8000/storage/${prod['image']}'),
+                                ApiService.formatImageUrl(prod['image']),
                                 fit: BoxFit.cover,
-                                errorBuilder: (context, error, stackTrace) => Container(
-                                  color: const Color(0xFF1B4332).withOpacity(0.04),
-                                  child: const Icon(Icons.eco, size: 64, color: Color(0xFF1B4332)),
-                                ),
+                                errorBuilder: (context, error, stackTrace) =>
+                                    Container(
+                                      color: const Color(
+                                        0xFF1B4332,
+                                      ).withOpacity(0.04),
+                                      child: const Icon(
+                                        Icons.eco,
+                                        size: 64,
+                                        color: Color(0xFF1B4332),
+                                      ),
+                                    ),
                               )
                             : Container(
                                 decoration: const BoxDecoration(
                                   color: Color(0xFFE8F5E9),
                                 ),
-                                child: const Icon(Icons.eco_rounded, size: 64, color: Color(0xFF1B4332)),
+                                child: const Icon(
+                                  Icons.eco_rounded,
+                                  size: 64,
+                                  color: Color(0xFF1B4332),
+                                ),
                               ),
                       ),
                     ),
-                    
+
                     // Product Information
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 12,
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -177,7 +181,10 @@ class _CatalogScreenState extends State<CatalogScreen> {
                               ),
                               if (prod['category'] != null)
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 6,
+                                  ),
                                   decoration: BoxDecoration(
                                     color: const Color(0xFFE5F9F2),
                                     borderRadius: BorderRadius.circular(12),
@@ -194,7 +201,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                             ],
                           ),
                           const SizedBox(height: 12),
-                          
+
                           // Price
                           Text(
                             'Rp ${formatNumber(prod['price'])}',
@@ -205,7 +212,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                             ),
                           ),
                           const SizedBox(height: 16),
-                          
+
                           // Specs Grid (Stock, Package Size)
                           Row(
                             children: [
@@ -215,22 +222,32 @@ class _CatalogScreenState extends State<CatalogScreen> {
                                   decoration: BoxDecoration(
                                     color: const Color(0xFFF5F7FA),
                                     borderRadius: BorderRadius.circular(16),
-                                    border: Border.all(color: Colors.grey.shade100),
+                                    border: Border.all(
+                                      color: Colors.grey.shade100,
+                                    ),
                                   ),
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         'Ketersediaan',
-                                        style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: Colors.grey.shade500,
+                                        ),
                                       ),
                                       const SizedBox(height: 4),
                                       Text(
-                                        isOutOfStock ? 'Stok Habis' : 'Stok: ${formatNumber(stock)}',
+                                        isOutOfStock
+                                            ? 'Stok Habis'
+                                            : 'Stok: ${formatNumber(stock)}',
                                         style: TextStyle(
                                           fontSize: 14,
                                           fontWeight: FontWeight.bold,
-                                          color: isOutOfStock ? const Color(0xFFE04F6A) : const Color(0xFF1B4332),
+                                          color: isOutOfStock
+                                              ? const Color(0xFFE04F6A)
+                                              : const Color(0xFF1B4332),
                                         ),
                                       ),
                                     ],
@@ -244,14 +261,20 @@ class _CatalogScreenState extends State<CatalogScreen> {
                                   decoration: BoxDecoration(
                                     color: const Color(0xFFF5F7FA),
                                     borderRadius: BorderRadius.circular(16),
-                                    border: Border.all(color: Colors.grey.shade100),
+                                    border: Border.all(
+                                      color: Colors.grey.shade100,
+                                    ),
                                   ),
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         'Ukuran Paket',
-                                        style: TextStyle(fontSize: 12, color: Colors.grey.shade500),
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: Colors.grey.shade500,
+                                        ),
                                       ),
                                       const SizedBox(height: 4),
                                       Text(
@@ -269,7 +292,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                             ],
                           ),
                           const SizedBox(height: 20),
-                          
+
                           // Description Title & Text
                           const Text(
                             'Deskripsi Produk',
@@ -281,7 +304,11 @@ class _CatalogScreenState extends State<CatalogScreen> {
                           ),
                           const SizedBox(height: 8),
                           Text(
-                            (prod['description'] != null && prod['description'].toString().trim().isNotEmpty)
+                            (prod['description'] != null &&
+                                    prod['description']
+                                        .toString()
+                                        .trim()
+                                        .isNotEmpty)
                                 ? prod['description']
                                 : 'Baglog jamur tiram berkualitas unggul, siap dibudidayakan. Dibuat dari serbuk kayu pilihan dengan nutrisi seimbang untuk pertumbuhan miselium yang cepat dan merata. Tahan terhadap kontaminasi dan siap panen dalam waktu singkat.',
                             style: TextStyle(
@@ -291,7 +318,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                             ),
                           ),
                           const SizedBox(height: 24),
-                          
+
                           // Quantity Selector
                           if (!isOutOfStock) ...[
                             Row(
@@ -307,13 +334,18 @@ class _CatalogScreenState extends State<CatalogScreen> {
                                 ),
                                 Container(
                                   decoration: BoxDecoration(
-                                    border: Border.all(color: Colors.grey.shade300),
+                                    border: Border.all(
+                                      color: Colors.grey.shade300,
+                                    ),
                                     borderRadius: BorderRadius.circular(30),
                                   ),
                                   child: Row(
                                     children: [
                                       IconButton(
-                                        icon: const Icon(Icons.remove, size: 18),
+                                        icon: const Icon(
+                                          Icons.remove,
+                                          size: 18,
+                                        ),
                                         onPressed: () {
                                           if (quantity > 1) {
                                             setModalState(() {
@@ -323,10 +355,15 @@ class _CatalogScreenState extends State<CatalogScreen> {
                                         },
                                       ),
                                       Padding(
-                                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 8,
+                                        ),
                                         child: Text(
                                           '$quantity',
-                                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                                          style: const TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.bold,
+                                          ),
                                         ),
                                       ),
                                       IconButton(
@@ -337,13 +374,25 @@ class _CatalogScreenState extends State<CatalogScreen> {
                                               quantity++;
                                             });
                                           } else {
-                                            ScaffoldMessenger.of(context).showSnackBar(
+                                            ScaffoldMessenger.of(
+                                              context,
+                                            ).showSnackBar(
                                               SnackBar(
-                                                content: Text('Stok maksimum tercapai (${formatNumber(stock)})'),
-                                                behavior: SnackBarBehavior.floating,
-                                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                                                backgroundColor: const Color(0xFFE04F6A),
-                                                duration: const Duration(seconds: 1),
+                                                content: Text(
+                                                  'Stok maksimum tercapai (${formatNumber(stock)})',
+                                                ),
+                                                behavior:
+                                                    SnackBarBehavior.floating,
+                                                shape: RoundedRectangleBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(12),
+                                                ),
+                                                backgroundColor: const Color(
+                                                  0xFFE04F6A,
+                                                ),
+                                                duration: const Duration(
+                                                  seconds: 1,
+                                                ),
                                               ),
                                             );
                                           }
@@ -356,7 +405,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                             ),
                             const SizedBox(height: 24),
                           ],
-                          
+
                           // Bottom CTA Button
                           SizedBox(
                             width: double.infinity,
@@ -366,16 +415,33 @@ class _CatalogScreenState extends State<CatalogScreen> {
                                   ? null
                                   : () {
                                       for (int i = 0; i < quantity; i++) {
-                                        cart.addItem(prod['id'], prod['price'], prod['name'], imageUrl: prod['image']);
+                                        cart.addItem(
+                                          prod['id'],
+                                          prod['price'],
+                                          prod['name'],
+                                          imageUrl: prod['image'],
+                                        );
                                       }
                                       Navigator.pop(context);
-                                      ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                                      ScaffoldMessenger.of(context).showSnackBar(
+                                      ScaffoldMessenger.of(
+                                        context,
+                                      ).hideCurrentSnackBar();
+                                      ScaffoldMessenger.of(
+                                        context,
+                                      ).showSnackBar(
                                         SnackBar(
-                                          content: Text('Ditambahkan $quantity item ke keranjang!'),
+                                          content: Text(
+                                            'Ditambahkan $quantity item ke keranjang!',
+                                          ),
                                           behavior: SnackBarBehavior.floating,
-                                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                                          backgroundColor: const Color(0xFF1B4332),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(
+                                              12,
+                                            ),
+                                          ),
+                                          backgroundColor: const Color(
+                                            0xFF1B4332,
+                                          ),
                                           duration: const Duration(seconds: 2),
                                         ),
                                       );
@@ -389,11 +455,15 @@ class _CatalogScreenState extends State<CatalogScreen> {
                                 elevation: 0,
                               ),
                               child: Text(
-                                isOutOfStock ? 'Stok Habis' : 'Tambah ke Keranjang',
+                                isOutOfStock
+                                    ? 'Stok Habis'
+                                    : 'Tambah ke Keranjang',
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
-                                  color: isOutOfStock ? Colors.grey.shade500 : Colors.white,
+                                  color: isOutOfStock
+                                      ? Colors.grey.shade500
+                                      : Colors.white,
                                 ),
                               ),
                             ),
@@ -445,7 +515,10 @@ class _CatalogScreenState extends State<CatalogScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
                 decoration: BoxDecoration(
                   color: Colors.white.withOpacity(0.2),
                   borderRadius: BorderRadius.circular(30),
@@ -514,10 +587,18 @@ class _CatalogScreenState extends State<CatalogScreen> {
         decoration: InputDecoration(
           hintText: 'Cari baglog jamur...',
           hintStyle: TextStyle(color: Colors.grey.shade400, fontSize: 14),
-          prefixIcon: const Icon(Icons.search_rounded, color: Color(0xFF1B4332), size: 22),
+          prefixIcon: const Icon(
+            Icons.search_rounded,
+            color: Color(0xFF1B4332),
+            size: 22,
+          ),
           suffixIcon: _searchController.text.isNotEmpty
               ? IconButton(
-                  icon: const Icon(Icons.clear_rounded, color: Colors.grey, size: 20),
+                  icon: const Icon(
+                    Icons.clear_rounded,
+                    color: Colors.grey,
+                    size: 20,
+                  ),
                   onPressed: () {
                     _searchController.clear();
                     setState(() {});
@@ -543,7 +624,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
         itemBuilder: (context, index) {
           final f = filters[index];
           final isSelected = _activeFilter == f;
-          
+
           return GestureDetector(
             onTap: () {
               setState(() {
@@ -574,7 +655,9 @@ class _CatalogScreenState extends State<CatalogScreen> {
                   style: TextStyle(
                     color: isSelected ? Colors.white : Colors.grey.shade600,
                     fontSize: 13,
-                    fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                    fontWeight: isSelected
+                        ? FontWeight.bold
+                        : FontWeight.normal,
                   ),
                 ),
               ),
@@ -607,9 +690,9 @@ class _CatalogScreenState extends State<CatalogScreen> {
               IconButton(
                 icon: const Icon(Icons.shopping_cart_rounded),
                 onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => CartScreen()),
-                  );
+                  Navigator.of(
+                    context,
+                  ).push(MaterialPageRoute(builder: (_) => CartScreen()));
                 },
               ),
               if (cart.itemCount > 0)
@@ -636,7 +719,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                       ),
                     ),
                   ),
-                )
+                ),
             ],
           ),
           const SizedBox(width: 8),
@@ -650,7 +733,7 @@ class _CatalogScreenState extends State<CatalogScreen> {
                 SliverToBoxAdapter(child: _buildHeroBanner()),
                 SliverToBoxAdapter(child: _buildSearchBar()),
                 SliverToBoxAdapter(child: _buildFilterChips()),
-                
+
                 // Grid or Empty State
                 filtered.isEmpty
                     ? SliverFillRemaining(
@@ -692,196 +775,287 @@ class _CatalogScreenState extends State<CatalogScreen> {
                     : SliverPadding(
                         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                         sliver: SliverGrid(
-                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            childAspectRatio: 0.72,
-                            crossAxisSpacing: 14,
-                            mainAxisSpacing: 14,
-                          ),
-                          delegate: SliverChildBuilderDelegate(
-                            (ctx, i) {
-                              final prod = filtered[i];
-                              final stock = prod['stock'] ?? 0;
-                              final limit = prod['paket'] ?? 100;
-                              final isOutOfStock = stock <= 0;
+                          gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                                childAspectRatio: 0.72,
+                                crossAxisSpacing: 14,
+                                mainAxisSpacing: 14,
+                              ),
+                          delegate: SliverChildBuilderDelegate((ctx, i) {
+                            final prod = filtered[i];
+                            final stock = prod['stock'] ?? 0;
+                            final limit = prod['paket'] ?? 100;
+                            final isOutOfStock = stock <= 0;
 
-                              return GestureDetector(
-                                onTap: () => _showProductDetail(context, prod),
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.circular(20),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        color: Colors.black.withOpacity(0.03),
-                                        blurRadius: 14,
-                                        offset: const Offset(0, 6),
-                                      ),
-                                    ],
-                                  ),
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      // Top Image & Badges
-                                      Expanded(
-                                        child: Stack(
-                                          fit: StackFit.expand,
-                                          children: [
-                                            ClipRRect(
-                                              borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
-                                              child: prod['image'] != null
-                                                  ? Image.network(
-                                                      _formatImageUrl('http://10.0.2.2:8000/storage/${prod['image']}'),
-                                                      fit: BoxFit.cover,
-                                                      errorBuilder: (context, error, stackTrace) => Container(
-                                                        color: const Color(0xFF1B4332).withOpacity(0.04),
-                                                        child: const Icon(Icons.eco_rounded, size: 48, color: Color(0xFF1B4332)),
-                                                      ),
-                                                    )
-                                                  : Container(
-                                                      decoration: const BoxDecoration(
-                                                        color: Color(0xFFE8F5E9),
-                                                      ),
-                                                      child: const Icon(
-                                                        Icons.eco_rounded,
-                                                        size: 44,
-                                                        color: Color(0xFF1B4332),
-                                                      ),
-                                                    ),
-                                            ),
-                                            // Floating badges
-                                            Positioned(
-                                              top: 10,
-                                              left: 10,
-                                              child: Column(
-                                                crossAxisAlignment: CrossAxisAlignment.start,
-                                                mainAxisSize: MainAxisSize.min,
-                                                children: [
-                                                  // Stock Badge
-                                                  Container(
-                                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                                    decoration: BoxDecoration(
-                                                      color: isOutOfStock
-                                                          ? const Color(0xFFFCECEF)
-                                                          : const Color(0xFFE5F9F2),
-                                                      borderRadius: BorderRadius.circular(10),
-                                                      border: Border.all(
-                                                        color: isOutOfStock
-                                                            ? const Color(0xFFFCECEF)
-                                                            : const Color(0xFFE5F9F2),
-                                                      ),
-                                                    ),
-                                                    child: Text(
-                                                      isOutOfStock ? 'Habis' : 'Stok: ${formatNumber(stock)}',
-                                                      style: TextStyle(
-                                                        color: isOutOfStock
-                                                            ? const Color(0xFFE04F6A)
-                                                            : const Color(0xFF2ECC8E),
-                                                        fontSize: 10,
-                                                        fontWeight: FontWeight.bold,
-                                                      ),
+                            return GestureDetector(
+                              onTap: () => _showProductDetail(context, prod),
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(20),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withOpacity(0.03),
+                                      blurRadius: 14,
+                                      offset: const Offset(0, 6),
+                                    ),
+                                  ],
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    // Top Image & Badges
+                                    Expanded(
+                                      child: Stack(
+                                        fit: StackFit.expand,
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius:
+                                                const BorderRadius.vertical(
+                                                  top: Radius.circular(20),
+                                                ),
+                                            child: prod['image'] != null
+                                                ? Image.network(
+                                                    ApiService.formatImageUrl(prod['image']),
+                                                    fit: BoxFit.cover,
+                                                    errorBuilder:
+                                                        (
+                                                          context,
+                                                          error,
+                                                          stackTrace,
+                                                        ) => Container(
+                                                          color: const Color(
+                                                            0xFF1B4332,
+                                                          ).withOpacity(0.04),
+                                                          child: const Icon(
+                                                            Icons.eco_rounded,
+                                                            size: 48,
+                                                            color: Color(
+                                                              0xFF1B4332,
+                                                            ),
+                                                          ),
+                                                        ),
+                                                  )
+                                                : Container(
+                                                    decoration:
+                                                        const BoxDecoration(
+                                                          color: Color(
+                                                            0xFFE8F5E9,
+                                                          ),
+                                                        ),
+                                                    child: const Icon(
+                                                      Icons.eco_rounded,
+                                                      size: 44,
+                                                      color: Color(0xFF1B4332),
                                                     ),
                                                   ),
-                                                  const SizedBox(height: 4),
-                                                  // Package Size Badge
-                                                  Container(
-                                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                                                    decoration: BoxDecoration(
-                                                      color: Colors.black.withOpacity(0.4),
-                                                      borderRadius: BorderRadius.circular(10),
-                                                    ),
-                                                    child: Text(
-                                                      '${formatNumber(limit)} Baglog/Pkt',
-                                                      style: const TextStyle(
-                                                        color: Colors.white,
-                                                        fontSize: 9,
-                                                        fontWeight: FontWeight.bold,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      
-                                      // Details Container
-                                      Padding(
-                                        padding: const EdgeInsets.fromLTRB(12, 12, 12, 14),
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              prod['name'] ?? '',
-                                              style: const TextStyle(
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 14,
-                                                color: Color(0xFF1B4332),
-                                              ),
-                                              maxLines: 1,
-                                              overflow: TextOverflow.ellipsis,
-                                            ),
-                                            const SizedBox(height: 6),
-                                            Row(
-                                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          ),
+                                          // Floating badges
+                                          Positioned(
+                                            top: 10,
+                                            left: 10,
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              mainAxisSize: MainAxisSize.min,
                                               children: [
-                                                Expanded(
-                                                  child: Text(
-                                                    'Rp ${formatNumber(prod['price'])}',
-                                                    style: const TextStyle(
-                                                      fontWeight: FontWeight.bold,
-                                                      color: Colors.orange,
-                                                      fontSize: 14,
+                                                // Stock Badge
+                                                Container(
+                                                  padding:
+                                                      const EdgeInsets.symmetric(
+                                                        horizontal: 8,
+                                                        vertical: 4,
+                                                      ),
+                                                  decoration: BoxDecoration(
+                                                    color: isOutOfStock
+                                                        ? const Color(
+                                                            0xFFFCECEF,
+                                                          )
+                                                        : const Color(
+                                                            0xFFE5F9F2,
+                                                          ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                          10,
+                                                        ),
+                                                    border: Border.all(
+                                                      color: isOutOfStock
+                                                          ? const Color(
+                                                              0xFFFCECEF,
+                                                            )
+                                                          : const Color(
+                                                              0xFFE5F9F2,
+                                                            ),
                                                     ),
-                                                    maxLines: 1,
-                                                    overflow: TextOverflow.ellipsis,
+                                                  ),
+                                                  child: Text(
+                                                    isOutOfStock
+                                                        ? 'Habis'
+                                                        : 'Stok: ${formatNumber(stock)}',
+                                                    style: TextStyle(
+                                                      color: isOutOfStock
+                                                          ? const Color(
+                                                              0xFFE04F6A,
+                                                            )
+                                                          : const Color(
+                                                              0xFF2ECC8E,
+                                                            ),
+                                                      fontSize: 10,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                    ),
                                                   ),
                                                 ),
-                                                GestureDetector(
-                                                  onTap: isOutOfStock
-                                                      ? null
-                                                      : () {
-                                                          cart.addItem(prod['id'], prod['price'], prod['name'], imageUrl: prod['image']);
-                                                          ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                                                          ScaffoldMessenger.of(context).showSnackBar(
-                                                            SnackBar(
-                                                              content: const Text('Ditambahkan ke keranjang!'),
-                                                              behavior: SnackBarBehavior.floating,
-                                                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                                                              backgroundColor: const Color(0xFF1B4332),
-                                                              duration: const Duration(seconds: 2),
-                                                            ),
-                                                          );
-                                                        },
-                                                  child: AnimatedContainer(
-                                                    duration: const Duration(milliseconds: 200),
-                                                    padding: const EdgeInsets.all(8),
-                                                    decoration: BoxDecoration(
-                                                      color: isOutOfStock
-                                                          ? Colors.grey.shade200
-                                                          : const Color(0xFF1B4332),
-                                                      shape: BoxShape.circle,
-                                                    ),
-                                                    child: Icon(
-                                                      Icons.add_shopping_cart_rounded,
-                                                      color: isOutOfStock ? Colors.grey.shade400 : Colors.white,
-                                                      size: 16,
+                                                const SizedBox(height: 4),
+                                                // Package Size Badge
+                                                Container(
+                                                  padding:
+                                                      const EdgeInsets.symmetric(
+                                                        horizontal: 8,
+                                                        vertical: 4,
+                                                      ),
+                                                  decoration: BoxDecoration(
+                                                    color: Colors.black
+                                                        .withOpacity(0.4),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                          10,
+                                                        ),
+                                                  ),
+                                                  child: Text(
+                                                    '${formatNumber(limit)} Baglog/Pkt',
+                                                    style: const TextStyle(
+                                                      color: Colors.white,
+                                                      fontSize: 9,
+                                                      fontWeight:
+                                                          FontWeight.bold,
                                                     ),
                                                   ),
                                                 ),
                                               ],
                                             ),
-                                          ],
-                                        ),
+                                          ),
+                                        ],
                                       ),
-                                    ],
-                                  ),
+                                    ),
+
+                                    // Details Container
+                                    Padding(
+                                      padding: const EdgeInsets.fromLTRB(
+                                        12,
+                                        12,
+                                        12,
+                                        14,
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            prod['name'] ?? '',
+                                            style: const TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 14,
+                                              color: Color(0xFF1B4332),
+                                            ),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                          const SizedBox(height: 6),
+                                          Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.spaceBetween,
+                                            children: [
+                                              Expanded(
+                                                child: Text(
+                                                  'Rp ${formatNumber(prod['price'])}',
+                                                  style: const TextStyle(
+                                                    fontWeight: FontWeight.bold,
+                                                    color: Colors.orange,
+                                                    fontSize: 14,
+                                                  ),
+                                                  maxLines: 1,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                ),
+                                              ),
+                                              GestureDetector(
+                                                onTap: isOutOfStock
+                                                    ? null
+                                                    : () {
+                                                        cart.addItem(
+                                                          prod['id'],
+                                                          prod['price'],
+                                                          prod['name'],
+                                                          imageUrl:
+                                                              prod['image'],
+                                                        );
+                                                        ScaffoldMessenger.of(
+                                                          context,
+                                                        ).hideCurrentSnackBar();
+                                                        ScaffoldMessenger.of(
+                                                          context,
+                                                        ).showSnackBar(
+                                                          SnackBar(
+                                                            content: const Text(
+                                                              'Ditambahkan ke keranjang!',
+                                                            ),
+                                                            behavior:
+                                                                SnackBarBehavior
+                                                                    .floating,
+                                                            shape: RoundedRectangleBorder(
+                                                              borderRadius:
+                                                                  BorderRadius.circular(
+                                                                    12,
+                                                                  ),
+                                                            ),
+                                                            backgroundColor:
+                                                                const Color(
+                                                                  0xFF1B4332,
+                                                                ),
+                                                            duration:
+                                                                const Duration(
+                                                                  seconds: 2,
+                                                                ),
+                                                          ),
+                                                        );
+                                                      },
+                                                child: AnimatedContainer(
+                                                  duration: const Duration(
+                                                    milliseconds: 200,
+                                                  ),
+                                                  padding: const EdgeInsets.all(
+                                                    8,
+                                                  ),
+                                                  decoration: BoxDecoration(
+                                                    color: isOutOfStock
+                                                        ? Colors.grey.shade200
+                                                        : const Color(
+                                                            0xFF1B4332,
+                                                          ),
+                                                    shape: BoxShape.circle,
+                                                  ),
+                                                  child: Icon(
+                                                    Icons
+                                                        .add_shopping_cart_rounded,
+                                                    color: isOutOfStock
+                                                        ? Colors.grey.shade400
+                                                        : Colors.white,
+                                                    size: 16,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              );
-                            },
-                            childCount: filtered.length,
-                          ),
+                              ),
+                            );
+                          }, childCount: filtered.length),
                         ),
                       ),
               ],
@@ -898,7 +1072,8 @@ class ShimmerLoading extends StatefulWidget {
   _ShimmerLoadingState createState() => _ShimmerLoadingState();
 }
 
-class _ShimmerLoadingState extends State<ShimmerLoading> with SingleTickerProviderStateMixin {
+class _ShimmerLoadingState extends State<ShimmerLoading>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _animation;
 
@@ -971,7 +1146,9 @@ class _ShimmerLoadingState extends State<ShimmerLoading> with SingleTickerProvid
                           child: Container(
                             decoration: const BoxDecoration(
                               color: Color(0xFFE5E7EB),
-                              borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                              borderRadius: BorderRadius.vertical(
+                                top: Radius.circular(20),
+                              ),
                             ),
                           ),
                         ),
@@ -990,7 +1167,8 @@ class _ShimmerLoadingState extends State<ShimmerLoading> with SingleTickerProvid
                               ),
                               const SizedBox(height: 8),
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Container(
                                     height: 16,

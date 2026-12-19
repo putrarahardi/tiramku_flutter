@@ -48,7 +48,9 @@ class _EducationScreenState extends State<EducationScreen> {
         centerTitle: true,
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: Color(0xFF1B4332)))
+          ? const Center(
+              child: CircularProgressIndicator(color: Color(0xFF1B4332)),
+            )
           : RefreshIndicator(
               onRefresh: _fetchArticles,
               child: _articles.isEmpty
@@ -83,13 +85,17 @@ class _EducationScreenState extends State<EducationScreen> {
         borderRadius: BorderRadius.circular(16),
         onTap: () => Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => ArticleDetailScreen(article: article)),
+          MaterialPageRoute(
+            builder: (_) => ArticleDetailScreen(article: article),
+          ),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             ClipRRect(
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(16),
+              ),
               child: article['image'] != null
                   ? Image.network(
                       article['image'],
@@ -100,10 +106,12 @@ class _EducationScreenState extends State<EducationScreen> {
                   : Container(
                       height: 80,
                       width: double.infinity,
-                      decoration: const BoxDecoration(
-                        color: Color(0xFF1B4332),
+                      decoration: const BoxDecoration(color: Color(0xFF1B4332)),
+                      child: const Icon(
+                        Icons.menu_book_rounded,
+                        color: Colors.white,
+                        size: 30,
                       ),
-                      child: const Icon(Icons.menu_book_rounded, color: Colors.white, size: 30),
                     ),
             ),
             Padding(
@@ -124,7 +132,11 @@ class _EducationScreenState extends State<EducationScreen> {
                     article['content'] ?? '',
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 13, color: Colors.grey.shade600, height: 1.4),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: Colors.grey.shade600,
+                      height: 1.4,
+                    ),
                   ),
                   const SizedBox(height: 12),
                   const Row(
@@ -138,7 +150,11 @@ class _EducationScreenState extends State<EducationScreen> {
                         ),
                       ),
                       SizedBox(width: 4),
-                      Icon(Icons.arrow_forward_rounded, size: 14, color: Color(0xFF2D6A4F)),
+                      Icon(
+                        Icons.arrow_forward_rounded,
+                        size: 14,
+                        color: Color(0xFF2D6A4F),
+                      ),
                     ],
                   ),
                 ],

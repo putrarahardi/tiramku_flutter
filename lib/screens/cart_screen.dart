@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/cart_provider.dart';
 import '../services/utils.dart';
+import '../services/api_service.dart';
 import 'checkout_screen.dart';
 
 class CartScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cart = Provider.of<CartProvider>(context);
-    
+
     return Scaffold(
       appBar: AppBar(title: Text('Keranjang Belanja')),
       body: Column(
@@ -23,15 +24,27 @@ class CartScreen extends StatelessWidget {
                   Text('Total', style: TextStyle(fontSize: 20)),
                   Spacer(),
                   Chip(
-                    label: Text('Rp ${formatNumber(cart.totalAmount)}', style: TextStyle(color: Colors.white)),
+                    label: Text(
+                      'Rp ${formatNumber(cart.totalAmount)}',
+                      style: TextStyle(color: Colors.white),
+                    ),
                     backgroundColor: Colors.green,
                   ),
                   TextButton(
-                    onPressed: cart.itemCount == 0 ? null : () {
-                      Navigator.of(context).push(MaterialPageRoute(builder: (_) => CheckoutScreen()));
-                    },
-                    child: Text('CHECKOUT', style: TextStyle(color: Colors.green)),
-                  )
+                    onPressed: cart.itemCount == 0
+                        ? null
+                        : () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => CheckoutScreen(),
+                              ),
+                            );
+                          },
+                    child: Text(
+                      'CHECKOUT',
+                      style: TextStyle(color: Colors.green),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -50,12 +63,25 @@ class CartScreen extends StatelessWidget {
                     child: ListTile(
                       leading: cartItem.imageUrl != null
                           ? CircleAvatar(
-                              backgroundImage: NetworkImage('http://10.0.2.2:8000/storage/${cartItem.imageUrl}'),
+                              backgroundImage: NetworkImage(
+                                ApiService.formatImageUrl(cartItem.imageUrl),
+                              ),
                               backgroundColor: Colors.transparent,
                             )
-                          : CircleAvatar(child: Padding(padding: EdgeInsets.all(5), child: FittedBox(child: Text('Rp${formatNumber(cartItem.price)}')))),
+                          : CircleAvatar(
+                              child: Padding(
+                                padding: EdgeInsets.all(5),
+                                child: FittedBox(
+                                  child: Text(
+                                    'Rp${formatNumber(cartItem.price)}',
+                                  ),
+                                ),
+                              ),
+                            ),
                       title: Text(cartItem.title),
-                      subtitle: Text('Total: Rp${formatNumber(cartItem.price * cartItem.quantity)}'),
+                      subtitle: Text(
+                        'Total: Rp${formatNumber(cartItem.price * cartItem.quantity)}',
+                      ),
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -73,7 +99,7 @@ class CartScreen extends StatelessWidget {
                 );
               },
             ),
-          )
+          ),
         ],
       ),
     );

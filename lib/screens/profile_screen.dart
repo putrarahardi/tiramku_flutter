@@ -1,26 +1,14 @@
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
+import '../services/api_service.dart';
 import 'login_screen.dart';
 import 'edit_profile_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({Key? key}) : super(key: key);
 
-  String _formatImageUrl(String? url) {
-    if (url == null) return '';
-    String formatted = url;
-    try {
-      if (Platform.isAndroid) {
-        formatted = formatted.replaceAll('127.0.0.1:8000', '10.0.2.2:8000');
-        formatted = formatted.replaceAll('localhost:8000', '10.0.2.2:8000');
-      }
-    } catch (e) {
-      // safe fallback
-    }
-    return formatted;
-  }
+
 
   void _confirmLogout(BuildContext context, AuthProvider auth) {
     showDialog(
@@ -31,7 +19,13 @@ class ProfileScreen extends StatelessWidget {
           children: [
             Icon(Icons.logout_rounded, color: Colors.redAccent, size: 24),
             SizedBox(width: 8),
-            Text('Keluar Akun', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF1B4332))),
+            Text(
+              'Keluar Akun',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF1B4332),
+              ),
+            ),
           ],
         ),
         content: const Text(
@@ -41,14 +35,22 @@ class ProfileScreen extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('Batal', style: TextStyle(color: Colors.grey.shade600, fontWeight: FontWeight.bold)),
+            child: Text(
+              'Batal',
+              style: TextStyle(
+                color: Colors.grey.shade600,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF1B4332),
               elevation: 0,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
             ),
             onPressed: () async {
               Navigator.pop(context);
@@ -58,7 +60,13 @@ class ProfileScreen extends StatelessWidget {
                 (route) => false,
               );
             },
-            child: const Text('Keluar', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+            child: const Text(
+              'Keluar',
+              style: TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ),
         ],
       ),
@@ -81,11 +89,7 @@ class ProfileScreen extends StatelessWidget {
               color: const Color(0xFF1B4332).withOpacity(0.08),
               shape: BoxShape.circle,
             ),
-            child: Icon(
-              icon,
-              color: const Color(0xFF1B4332),
-              size: 20,
-            ),
+            child: Icon(icon, color: const Color(0xFF1B4332), size: 20),
           ),
           const SizedBox(width: 16),
           Expanded(
@@ -124,7 +128,7 @@ class ProfileScreen extends StatelessWidget {
     final user = auth.user;
     final userName = user?['name'] ?? 'Pengguna';
     final userEmail = user?['email'] ?? 'email@example.com';
-    final userPhotoUrl = _formatImageUrl(user?['photo']);
+    final userPhotoUrl = ApiService.formatImageUrl(user?['photo']);
 
     return Scaffold(
       backgroundColor: const Color(0xFFF5F7FA),
@@ -188,7 +192,9 @@ class ProfileScreen extends StatelessWidget {
                             : null,
                         child: userPhotoUrl.isEmpty
                             ? Text(
-                                userName.isNotEmpty ? userName[0].toUpperCase() : 'P',
+                                userName.isNotEmpty
+                                    ? userName[0].toUpperCase()
+                                    : 'P',
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontWeight: FontWeight.bold,
@@ -252,19 +258,34 @@ class ProfileScreen extends StatelessWidget {
                       label: 'Nama Lengkap',
                       value: user?['name'] ?? '-',
                     ),
-                    const Divider(height: 1, indent: 64, endIndent: 20, color: Color(0xFFF1F3F5)),
+                    const Divider(
+                      height: 1,
+                      indent: 64,
+                      endIndent: 20,
+                      color: Color(0xFFF1F3F5),
+                    ),
                     _buildDetailTile(
                       icon: Icons.email_outlined,
                       label: 'Alamat Email',
                       value: user?['email'] ?? '-',
                     ),
-                    const Divider(height: 1, indent: 64, endIndent: 20, color: Color(0xFFF1F3F5)),
+                    const Divider(
+                      height: 1,
+                      indent: 64,
+                      endIndent: 20,
+                      color: Color(0xFFF1F3F5),
+                    ),
                     _buildDetailTile(
                       icon: Icons.phone_outlined,
                       label: 'Nomor Handphone',
                       value: user?['phone'] ?? '-',
                     ),
-                    const Divider(height: 1, indent: 64, endIndent: 20, color: Color(0xFFF1F3F5)),
+                    const Divider(
+                      height: 1,
+                      indent: 64,
+                      endIndent: 20,
+                      color: Color(0xFFF1F3F5),
+                    ),
                     _buildDetailTile(
                       icon: Icons.location_on_outlined,
                       label: 'Alamat Pengiriman',
@@ -304,15 +325,25 @@ class ProfileScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(16),
                         ),
                       ),
-                      icon: const Icon(Icons.edit_outlined, color: Colors.white, size: 20),
+                      icon: const Icon(
+                        Icons.edit_outlined,
+                        color: Colors.white,
+                        size: 20,
+                      ),
                       label: const Text(
                         'Edit Profil Saya',
-                        style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.white),
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
                       ),
                       onPressed: () {
                         Navigator.push(
                           context,
-                          MaterialPageRoute(builder: (_) => const EditProfileScreen()),
+                          MaterialPageRoute(
+                            builder: (_) => const EditProfileScreen(),
+                          ),
                         );
                       },
                     ),
@@ -323,16 +354,27 @@ class ProfileScreen extends StatelessWidget {
                     height: 52,
                     child: OutlinedButton.icon(
                       style: OutlinedButton.styleFrom(
-                        side: BorderSide(color: Colors.red.shade200, width: 1.5),
+                        side: BorderSide(
+                          color: Colors.red.shade200,
+                          width: 1.5,
+                        ),
                         backgroundColor: Colors.red.shade50.withOpacity(0.3),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(16),
                         ),
                       ),
-                      icon: Icon(Icons.logout_rounded, color: Colors.red.shade700, size: 20),
+                      icon: Icon(
+                        Icons.logout_rounded,
+                        color: Colors.red.shade700,
+                        size: 20,
+                      ),
                       label: Text(
                         'Keluar Akun',
-                        style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Colors.red.shade700),
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.red.shade700,
+                        ),
                       ),
                       onPressed: () => _confirmLogout(context, auth),
                     ),

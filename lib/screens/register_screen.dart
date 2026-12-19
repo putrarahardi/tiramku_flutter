@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart'; import 'package:provider/provider.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 import 'main_screen.dart';
 
@@ -35,7 +36,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
         SnackBar(
           content: const Text('Harap isi semua kolom wajib.'),
           behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
           backgroundColor: const Color(0xFFE04F6A),
         ),
       );
@@ -43,9 +46,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
     }
 
     setState(() => _isLoading = true);
-    final success = await Provider.of<AuthProvider>(context, listen: false)
-        .register(name, email, password);
-    
+    final success = await Provider.of<AuthProvider>(
+      context,
+      listen: false,
+    ).register(name, email, password);
+
     setState(() => _isLoading = false);
 
     if (success) {
@@ -57,9 +62,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
       ScaffoldMessenger.of(context).hideCurrentSnackBar();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('Pendaftaran Gagal. Pastikan email belum terdaftar.'),
+          content: const Text(
+            'Pendaftaran Gagal. Pastikan email belum terdaftar.',
+          ),
           behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
           backgroundColor: const Color(0xFFE04F6A),
         ),
       );
@@ -118,7 +127,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   left: 12,
                   top: 40,
                   child: IconButton(
-                    icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white, size: 20),
+                    icon: const Icon(
+                      Icons.arrow_back_ios_new_rounded,
+                      color: Colors.white,
+                      size: 20,
+                    ),
                     onPressed: () => Navigator.pop(context),
                   ),
                 ),
@@ -168,7 +181,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
               ],
             ),
-            
+
             // Register Form
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
@@ -186,19 +199,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   const SizedBox(height: 4),
                   Text(
                     'Lengkapi data diri untuk memulai pengalaman budidaya.',
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: Colors.grey.shade600,
-                    ),
+                    style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
                   ),
                   const SizedBox(height: 24),
-                  
+
                   // Name Field
                   TextField(
                     controller: _nameController,
                     decoration: InputDecoration(
                       labelText: 'Nama Lengkap',
-                      labelStyle: const TextStyle(color: Colors.grey, fontSize: 14),
+                      labelStyle: const TextStyle(
+                        color: Colors.grey,
+                        fontSize: 14,
+                      ),
                       floatingLabelStyle: const TextStyle(
                         color: Color(0xFF2ECC8E),
                         fontWeight: FontWeight.bold,
@@ -212,24 +225,33 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       fillColor: Colors.white,
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
-                        borderSide: BorderSide(color: Colors.grey.shade200, width: 1.5),
+                        borderSide: BorderSide(
+                          color: Colors.grey.shade200,
+                          width: 1.5,
+                        ),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
-                        borderSide: const BorderSide(color: Color(0xFF2ECC8E), width: 2),
+                        borderSide: const BorderSide(
+                          color: Color(0xFF2ECC8E),
+                          width: 2,
+                        ),
                       ),
                       contentPadding: const EdgeInsets.symmetric(vertical: 18),
                     ),
                   ),
                   const SizedBox(height: 16),
-                  
+
                   // Email Field
                   TextField(
                     controller: _emailController,
                     keyboardType: TextInputType.emailAddress,
                     decoration: InputDecoration(
                       labelText: 'Email',
-                      labelStyle: const TextStyle(color: Colors.grey, fontSize: 14),
+                      labelStyle: const TextStyle(
+                        color: Colors.grey,
+                        fontSize: 14,
+                      ),
                       floatingLabelStyle: const TextStyle(
                         color: Color(0xFF2ECC8E),
                         fontWeight: FontWeight.bold,
@@ -243,24 +265,33 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       fillColor: Colors.white,
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
-                        borderSide: BorderSide(color: Colors.grey.shade200, width: 1.5),
+                        borderSide: BorderSide(
+                          color: Colors.grey.shade200,
+                          width: 1.5,
+                        ),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
-                        borderSide: const BorderSide(color: Color(0xFF2ECC8E), width: 2),
+                        borderSide: const BorderSide(
+                          color: Color(0xFF2ECC8E),
+                          width: 2,
+                        ),
                       ),
                       contentPadding: const EdgeInsets.symmetric(vertical: 18),
                     ),
                   ),
                   const SizedBox(height: 16),
-                  
+
                   // Password Field
                   TextField(
                     controller: _passwordController,
                     obscureText: _isObscure,
                     decoration: InputDecoration(
                       labelText: 'Password',
-                      labelStyle: const TextStyle(color: Colors.grey, fontSize: 14),
+                      labelStyle: const TextStyle(
+                        color: Colors.grey,
+                        fontSize: 14,
+                      ),
                       floatingLabelStyle: const TextStyle(
                         color: Color(0xFF2ECC8E),
                         fontWeight: FontWeight.bold,
@@ -272,7 +303,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       ),
                       suffixIcon: IconButton(
                         icon: Icon(
-                          _isObscure ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                          _isObscure
+                              ? Icons.visibility_off_outlined
+                              : Icons.visibility_outlined,
                           color: Colors.grey,
                           size: 20,
                         ),
@@ -286,17 +319,23 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       fillColor: Colors.white,
                       enabledBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
-                        borderSide: BorderSide(color: Colors.grey.shade200, width: 1.5),
+                        borderSide: BorderSide(
+                          color: Colors.grey.shade200,
+                          width: 1.5,
+                        ),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
-                        borderSide: const BorderSide(color: Color(0xFF2ECC8E), width: 2),
+                        borderSide: const BorderSide(
+                          color: Color(0xFF2ECC8E),
+                          width: 2,
+                        ),
                       ),
                       contentPadding: const EdgeInsets.symmetric(vertical: 18),
                     ),
                   ),
                   const SizedBox(height: 32),
-                  
+
                   // Submit Button
                   Container(
                     width: double.infinity,
@@ -342,14 +381,17 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ),
                   ),
                   const SizedBox(height: 28),
-                  
+
                   // Navigation to Login
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Text(
                         'Sudah punya akun? ',
-                        style: TextStyle(color: Colors.grey.shade600, fontSize: 14),
+                        style: TextStyle(
+                          color: Colors.grey.shade600,
+                          fontSize: 14,
+                        ),
                       ),
                       GestureDetector(
                         onTap: () {

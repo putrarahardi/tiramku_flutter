@@ -25,7 +25,7 @@ class AuthProvider with ChangeNotifier {
 
         final prefs = await SharedPreferences.getInstance();
         await prefs.setString('auth_token', token);
-        
+
         notifyListeners();
         return true;
       }
@@ -34,7 +34,14 @@ class AuthProvider with ChangeNotifier {
     }
     return false;
   }
-  Future<bool> register(String name, String email, String password, {String? phone, String? address}) async {
+
+  Future<bool> register(
+    String name,
+    String email,
+    String password, {
+    String? phone,
+    String? address,
+  }) async {
     try {
       final response = await _apiService.post('register', {
         'name': name,
@@ -51,7 +58,7 @@ class AuthProvider with ChangeNotifier {
 
         final prefs = await SharedPreferences.getInstance();
         await prefs.setString('auth_token', token);
-        
+
         notifyListeners();
         return true;
       }
@@ -61,7 +68,12 @@ class AuthProvider with ChangeNotifier {
     return false;
   }
 
-  Future<bool> updateProfile(String name, String phone, String address, {String? photoPath}) async {
+  Future<bool> updateProfile(
+    String name,
+    String phone,
+    String address, {
+    String? photoPath,
+  }) async {
     try {
       Response response;
       if (photoPath != null) {
